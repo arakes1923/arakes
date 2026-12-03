@@ -1,1 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARAKES | Wear Your Attitude</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="strip">ARAKES / STREETWEAR / STARTING AT ₹350</div>
+
+  <!-- ===================== Header ===================== -->
+  <header>
+    <a class="logo" href="#home">ARAKES.</a>
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#shop">SHOP</a>
+      <a href="#new">NEW ARRIVALS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <button onclick="showCart()">BAG (<span id="count">0</span>)</button>
+  </header>
+
+  <main>
+    <!-- ===================== Hero ===================== -->
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">THE GRAPHIC COLLECTION / 01</div>
+        <h1>WEAR<br>YOUR<br>ATTITUDE.</h1>
+        <p>Bold graphics. Everyday streetwear. Find a look that speaks for you.</p>
+        <a class="btn" href="#shop">EXPLORE COLLECTION ↗</a>
+      </div>
+      <img src="images/01-money-oversized-back.jpg" alt="ARAKES graphic streetwear">
+    </section>
+
+    <!-- ===================== Shop ===================== -->
+    <section class="wrap" id="shop">
+      <div class="heading">
+        <div>
+          <div class="eyebrow">FIND YOUR FIT</div>
+          <h2>Shop the collection.</h2>
+        </div>
+        <input id="search" placeholder="Search T-shirts…" aria-label="Search products">
+      </div>
+      <div id="filters" class="filters"></div>
+      <p class="muted" id="result"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- ===================== New arrivals ===================== -->
+    <section class="band" id="new">
+      <div class="eyebrow">LATEST ADDITIONS</div>
+      <h2>New in the collection.</h2>
+      <a class="btn" href="#shop" onclick="setCategory('New arrivals')">SHOP NEW ARRIVALS</a>
+    </section>
+
+    <!-- ===================== About ===================== -->
+    <section class="wrap" id="about">
+      <div class="eyebrow">THE ARAKES IDENTITY</div>
+      <h2>Style without limits.</h2>
+      <p>
+        ARAKES brings together graphic tees, streetwear and custom-print styles for everyday
+        self-expression. Explore the collection and contact us to confirm your fit and order.
+      </p>
+
+      <div class="founder">
+        <div class="founder-photo">
+          <img src="images/founder-aravindh.jpg" alt="Aravindh, Founder and CEO of ARAKES" loading="lazy">
+        </div>
+        <div class="founder-copy">
+          <div class="eyebrow">MEET OUR FOUNDER</div>
+          <h2>ARAVINDH<span>.</span></h2>
+          <div class="founder-role">FOUNDER &amp; CEO — ARAKES</div>
+          <blockquote>“Turning Passion into Fashion.”</blockquote>
+          <p>
+            ARAKES is built around creativity, individuality and modern streetwear. Our goal is to
+            make expressive fashion accessible and help everyone wear their attitude with confidence.
+          </p>
+          <div class="founder-values">
+            <div>
+              <div class="eyebrow">OUR MISSION</div>
+              <p>Premium style. Affordable fashion.</p>
+            </div>
+            <div>
+              <div class="eyebrow">OUR VISION</div>
+              <p>To build ARAKES into a recognized and trusted streetwear brand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Contact ===================== -->
+    <section class="wrap contact" id="contact">
+      <div>
+        <div class="eyebrow">LET’S TALK</div>
+        <h2>Get in touch.</h2>
+        <p><a href="tel:+919345369440">+91 93453 69440</a></p>
+        <a class="btn" href="tel:+919345369440">CALL NOW</a>
+        <a class="btn" href="https://wa.me/919345369440">WHATSAPP</a>
+      </div>
+      <form onsubmit="event.preventDefault(); wa(document.getElementById('message').value)">
+        <label for="message">Send us a message</label>
+        <textarea id="message" required placeholder="Hi ARAKES, I would like to know more…"></textarea>
+        <button>MESSAGE ON WHATSAPP</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer>
+    <div class="logo">ARAKES.</div>
+    <p>Wear Your Attitude.</p>
+    <a href="tel:+919345369440">+91 93453 69440</a>
+    <p>Confirm availability, shipping and payment directly with us.</p>
+  </footer>
+
+  <a class="float" href="https://wa.me/919345369440">WhatsApp ↗</a>
+
+  <!-- ===================== Product zoom dialog ===================== -->
+  <dialog id="zoom">
+    <button class="close" onclick="zoom.close()">✕</button>
+    <h3 id="zoomtitle"></h3>
+    <img class="zoomimg" id="zoomimg" alt="Product detail">
+    <div id="views"></div>
+  </dialog>
+
+  <!-- ===================== Bag dialog ===================== -->
+  <dialog id="bag">
+    <button class="close" onclick="bag.close()">✕</button>
+    <h2>Your bag</h2>
+    <div id="items"></div>
+    <h3 id="total"></h3>
+    <p class="small">Shipping and availability to be confirmed on WhatsApp.</p>
+    <button id="checkout" onclick="checkout()">ORDER ON WHATSAPP</button>
+  </dialog>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
 
